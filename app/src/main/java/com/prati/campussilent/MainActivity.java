@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
     }
     private void addSpace(LinearLayout root, int h) { View v = new View(this); root.addView(v, new LinearLayout.LayoutParams(1, dp(h))); }
     private void loadSaved() {
-        var p = AppPrefs.get(this);
+        android.content.SharedPreferences p = AppPrefs.get(this);
         latitude = Double.longBitsToDouble(p.getLong(AppPrefs.LAT, Double.doubleToLongBits(0)));
         longitude = Double.longBitsToDouble(p.getLong(AppPrefs.LNG, Double.doubleToLongBits(0)));
         radius = p.getFloat(AppPrefs.RADIUS, 200f); radiusGroup.check((int)radius);
